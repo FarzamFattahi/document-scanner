@@ -151,10 +151,9 @@ def scan_document(image_path: str) -> tuple[np.ndarray, np.ndarray | None]:
     corners = find_document_contour(image)
 
     if corners is None:
-        print("No document detected — returning grayscale fallback.")
-        gray = cv2.cvtColor(image, cv2.COLOR_BGR2GRAY)
-        _, fallback = cv2.threshold(gray, 0, 255, cv2.THRESH_BINARY + cv2.THRESH_OTSU)
-        return fallback, image
+        print("No document boundary detected — running OCR on original image.")
+        # Return original (full resolution) so OCR has enough detail to read
+        return original, original
 
     # Draw detected corners on a copy of the original (for visualization)
     annotated = image.copy()
