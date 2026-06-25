@@ -1,4 +1,13 @@
 venv/
 __pycache__/
 *.pyc
-data/samples/*.jpg
+
+# Local learning tracker — not for public repo
+PROJECT.md
+
+# Generated outputs (keep clean source samples, ignore pipeline results)
+data/samples/*_scanned.jpg
+data/samples/*_annotated.jpg
+data/samples/*_comparison.jpg
+data/samples/scanned_output.jpg
+data/samples/small_test.jpg
